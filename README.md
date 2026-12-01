@@ -195,6 +195,16 @@ Os testes usam um embedder determinístico leve (`HashEmbedder`), então rodam e
 
 A busca é exata (*brute force*), adequada até algumas centenas de milhares de vetores. Para volumes maiores, o próximo passo seria um índice aproximado (ANN), como HNSW ou FAISS IVF.
 
+## Autores
+
+- Kauê Righetti
+- Giovanny Lino
+- Guilherme Carmo
+- Henrique Lucila
+- Henzo Braga
+
+Projeto desenvolvido com auxílio do [Claude](https://claude.com/claude-code), da Anthropic.
+
 ## Licença
 
 MIT
