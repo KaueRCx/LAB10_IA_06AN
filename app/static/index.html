@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LAB10_IA_06AN</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>LAB10_IA_06AN <span class="tag">Vector DB · HuggingFace</span></h1>
+    <div id="status" class="muted">conectando…</div>
+  </header>
+
+  <main>
+    <aside class="panel">
+      <h2>Coleções</h2>
+      <form id="form-create" class="row">
+        <input id="new-name" placeholder="nova-colecao" required pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,62}" />
+        <select id="new-metric">
+          <option value="cosine">cosine</option>
+          <option value="dot">dot</option>
+          <option value="l2">l2</option>
+        </select>
+        <button type="submit">Criar</button>
+      </form>
+      <ul id="collections"></ul>
+    </aside>
+
+    <section class="content">
+      <div id="empty" class="panel muted">Crie ou selecione uma coleção à esquerda.</div>
+
+      <div id="workspace" hidden>
+        <div class="panel">
+          <div class="title-row">
+            <h2 id="col-title"></h2>
+            <button id="btn-drop" class="danger">Excluir coleção</button>
+          </div>
+          <p id="col-info" class="muted"></p>
+        </div>
+
+        <div class="panel">
+          <h3>Busca semântica</h3>
+          <form id="form-query" class="row">
+            <input id="q" placeholder="Pergunte algo…" required />
+            <input id="k" type="number" min="1" max="100" value="5" title="k resultados" class="small" />
+            <button type="submit">Buscar</button>
+          </form>
+          <input id="where" placeholder='Filtro opcional (JSON), ex: {"source": "faq.md"}' />
+          <div id="results"></div>
+        </div>
+
+        <div class="grid">
+          <div class="panel">
+            <h3>Adicionar texto</h3>
+            <form id="form-add">
+              <textarea id="text" rows="5" placeholder="Cole um texto…" required></textarea>
+              <input id="meta" placeholder='Metadados (JSON), ex: {"categoria": "aula"}' />
+              <label class="check"><input type="checkbox" id="chunk" checked /> dividir em chunks</label>
+              <button type="submit">Adicionar</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Enviar arquivo</h3>
+            <form id="form-upload">
+              <input type="file" id="file" accept=".txt,.md,.markdown,.csv,.json,.pdf,.html,.rst,.py" required />
+              <p class="muted">Suporta .txt, .md, .csv, .json, .pdf…</p>
+              <button type="submit">Indexar arquivo</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="title-row">
+            <h3>Documentos <span id="doc-total" class="muted"></span></h3>
+            <div>
+              <button id="prev" class="ghost">◀</button>
+              <button id="next" class="ghost">▶</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>ID</th><th>Texto</th><th>Metadados</th><th></th></tr></thead>
+            <tbody id="docs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

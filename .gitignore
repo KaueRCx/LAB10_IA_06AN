@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Ambientes
+.venv/
+venv/
+env/
+.env
+
+# Dados do banco vetorial (gerados localmente)
+data/
+
+# Cache de modelos HuggingFace (se configurado dentro do projeto)
+.hf_cache/
+models/
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

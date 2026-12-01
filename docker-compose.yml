@@ -1,0 +1,12 @@
+services:
+  vectordb:
+    build: .
+    image: lab10_ia_06an:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      - VDB_CHUNK_SIZE=500
+      - VDB_CHUNK_OVERLAP=50
+    restart: unless-stopped

@@ -1,0 +1,31 @@
+[project]
+name = "LAB10_IA_06AN"
+version = "1.0.0"
+description = "Banco de dados vetorial local com embeddings do HuggingFace"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+vectordb = "app.cli:main"
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.setuptools.package-data]
+app = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "SIM", "UP"]
+ignore = ["B008", "SIM108"]  # File()/Form() em defaults é o padrão do FastAPI
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E402"]  # no notebook os imports do projeto vêm depois de ajustar o sys.path
