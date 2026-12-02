@@ -197,6 +197,7 @@ A busca é exata (*brute force*), adequada até algumas centenas de milhares de 
 
 ## Autores
 
+- Bruno Machado
 - Kauê Righetti
 - Giovanny Lino
 - Guilherme Carmo
